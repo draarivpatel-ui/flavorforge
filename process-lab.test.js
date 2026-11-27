@@ -437,6 +437,25 @@ test('canonicalize rejects unsupported value types', () => {
   assert.throws(() => L.canonicalize(Symbol('x')), TypeError);
 });
 
+test('hostile export depth and prototype guards fail closed without crashing', () => {
+  let nested = '0';
+  for (let i = 0; i < 5000; i++) nested = '{"a":' + nested + '}';
+  const hostile = JSON.parse(nested);
+  hostile.schema = L.SCHEMA;
+  hostile.version = L.VERSION;
+  hostile.sha256 = '0'.repeat(64);
+  const verdict = L.verifyExport(JSON.stringify(hostile));
+  assert.equal(verdict.ok, false);
+  assert.match(verdict.detail, /too deeply nested|modified after stamping/);
+
+  const cyclic = {};
+  cyclic.self = cyclic;
+  assert.throws(() => L.canonicalize(cyclic), /too deeply nested/);
+
+  const source = require('node:fs').readFileSync(require('node:path').join(__dirname, 'process-lab.js'), 'utf8');
+  assert.match(source, /var DANGEROUS_KEYS = Object\.create\(null\)/, 'the dangerous-key registry must own a literal __proto__ entry');
+});
+
 test('a canonical report parses back to an equal structure', () => {
   const stamped = L.stampedReport(L.STATE_DEFAULTS);
   const reparsed = JSON.parse(stamped.canonical);

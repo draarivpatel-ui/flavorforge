@@ -15,7 +15,7 @@ An offline culinary notebook with recipe scaling, illustrative reaction models, 
 - A Process Lab tab ([process-lab.js](process-lab.js)) that compares five staged thermal profiles on exact Arrhenius dose, final conversion, 50% crossing, effective Q10, and yeast denaturation margin; a hydration-by-starch Tm sensitivity surface and espresso grind-to-yield table; canonical SHA-256-stamped JSON, CSV, and Markdown export briefs with one-click tamper verification; compact `#ff=` share links that restore the lab bookmark; and an in-page deterministic self-test runner.
 - Linked hydration controls, keyboard tab navigation, optional themes, a disableable shortcut set (digits 1-6, T, P), and visible input/import errors.
 
-These are teaching approximations. They do not predict a particular food, dough culture, or espresso machine. Thermal models omit heat transfer, moisture loss, pH, and measured ingredient-specific parameters. Maillard browning and sugar caramelization are different reactions. The espresso curve uses grind size only; brew temperature is stored and printed in the recipe.
+These are teaching approximations. They do not predict a particular food, dough culture, or espresso machine. Thermal models omit heat transfer, moisture loss, pH, and measured ingredient-specific parameters. Maillard browning and sugar caramelization are different reactions. The espresso curve uses grind size only; brew temperature is stored and printed in the recipe. They do not assess allergens, dietary restrictions, or food safety; verify ingredients and handling independently.
 
 ## Models
 
@@ -100,7 +100,7 @@ Run from this repository:
 node --test
 ```
 
-**409 tests pass, with zero failures or skipped tests.** Coverage includes rate identities, finite-number validation, tiny conversions, underflow regressions, all curve endpoints, recipe bounds and Unicode round-trips, starter mass conservation, fermentation doubling, solver convergence and endpoint honesty, exact schedule integration, reserved ingredient names, exact regime boundaries, deterministic SHA-256 export checksums, formula-safe CSV (injection guard, quoting, BOM), and recipe text-field control-character rejection.
+**410 tests pass, with zero failures or skipped tests.** Coverage includes rate identities, finite-number validation, tiny conversions, underflow regressions, all curve endpoints, recipe bounds and Unicode round-trips, starter mass conservation, fermentation doubling, solver convergence and endpoint honesty, exact schedule integration, reserved ingredient names, exact regime boundaries, deterministic SHA-256 export checksums, formula-safe CSV (injection guard, quoting, BOM), and recipe text-field control-character rejection.
 
 The Process Lab suite ([process-lab.test.js](process-lab.test.js)) adds exact schedule-dose and 50% crossing checks for all five thermal profiles, dose-weighted effective Q10, yeast margins, the full hydration-by-starch sensitivity grid, baker's mass conservation at formula edges, canonical digest caching and cross-format parity (on-page, JSON, CSV provenance, Markdown footer), tamper detection on every export, hostile-input rejection (non-finite, out-of-range, `-0`, prototype-pollution keys, formula injection, oversized and malformed `#ff=` hashes), strict UTF-8 and canonical base64url codec limits, cache immutability, exact stage-boundary conversion, provenance and footer tamper rejection, and the 18-check in-page self-test list.
 

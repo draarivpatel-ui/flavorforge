@@ -38,4 +38,10 @@ test('static accessibility and print integrity', () => {
   assert.match(printCss, /max-height:\s*none !important/, 'print keeps scrollable content unclipped');
   assert.match(printCss, /overflow:\s*visible !important/, 'print makes clipped overflow visible');
 
+  const html = read('index.html');
+  const readme = read('README.md');
+  for (const text of [html, readme]) {
+    assert.match(text, /allergens, dietary restrictions, or food safety/, 'food-use copy carries an allergen, dietary and food-safety boundary');
+  }
+
 });

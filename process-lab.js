@@ -46,7 +46,10 @@
   function plusZero(x) { return x === 0 ? 0 : x; } // normalize -0 to +0
 
   var hasOwn = Object.prototype.hasOwnProperty;
-  var DANGEROUS_KEYS = { '__proto__': true, 'constructor': true, 'prototype': true };
+  var DANGEROUS_KEYS = Object.create(null);
+  DANGEROUS_KEYS['__proto__'] = true;
+  DANGEROUS_KEYS.constructor = true;
+  DANGEROUS_KEYS.prototype = true;
 
   var SCHEMA = 'flavorforge/lab-brief';
   var VERSION = 1;
@@ -379,7 +382,11 @@
 
   // Deterministic JSON with sorted object keys. Rejects non-finite numbers
   // so a hostile value can never smuggle NaN or Infinity into the digest.
-  function canonicalize(value) {
+  var CANONICAL_MAX_DEPTH = 64;
+
+  function canonicalize(value, depth) {
+    var level = depth || 0;
+    if (level > CANONICAL_MAX_DEPTH) throw new TypeError('canonicalize: input is too deeply nested');
     var t = typeof value;
     if (value === null || t === 'boolean' || t === 'string') return JSON.stringify(value);
     if (t === 'number') {
@@ -387,11 +394,11 @@
       return JSON.stringify(plusZero(value));
     }
     if (Array.isArray(value)) {
-      return '[' + value.map(canonicalize).join(',') + ']';
+      return '[' + value.map(function (entry) { return canonicalize(entry, level + 1); }).join(',') + ']';
     }
     if (t === 'object') {
       return '{' + Object.keys(value).sort().map(function (k) {
-        return JSON.stringify(k) + ':' + canonicalize(value[k]);
+        return JSON.stringify(k) + ':' + canonicalize(value[k], level + 1);
       }).join(',') + '}';
     }
     throw new TypeError('canonicalize: unsupported value of type ' + t);
