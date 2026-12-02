@@ -44,4 +44,8 @@ test('static accessibility and print integrity', () => {
     assert.match(text, /allergens, dietary restrictions, or food safety/, 'food-use copy carries an allergen, dietary and food-safety boundary');
   }
 
+  const security = read('SECURITY.md');
+  assert.match(security, /FlavorForge is a zero-dependency client-side culinary chemistry/, 'security policy names the correct project and scope');
+  assert.doesNotMatch(security, /Chipper-8|ROM|assembly source/, 'security policy is not copied from another project');
+
 });

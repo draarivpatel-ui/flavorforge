@@ -4,36 +4,36 @@
 
 Please report suspected security vulnerabilities privately through GitHub's
 private vulnerability reporting, which is available under the repository's
-Security tab. Alternatively, email the maintainer at the address listed in
-`CITATION.cff`.
+Security tab. Please do not open a public issue for a security problem.
 
-Please do not open a public issue for a security problem. We aim to
-acknowledge every report within 5 business days and to provide an assessment
-with a target fix date within 10 business days.
+We aim to acknowledge every report within 5 business days and to provide an
+assessment with a target fix date within 10 business days.
 
 ## What to include
 
 - A description of the vulnerability and its impact
 - The affected file, function, or component
-- Steps to reproduce, including any ROM, assembly source, or input file
+- Steps to reproduce, including any recipe, schedule, bookmark, or export input
 - The version or commit you tested against
 - Any suggested remediation
 
 ## Scope
 
-Chipper-8 is a client-side emulator and workbench. In scope are:
+FlavorForge is a zero-dependency client-side culinary chemistry and reaction
+kinetics notebook. In scope are:
 
-- Memory safety issues in the CPU core, such as out-of-bounds bus access
-- Assembly parsing bugs that allow arbitrary code execution in Node contexts
-- Cross-site scripting or injection through rendered workbench output
-- Any path where untrusted ROM or assembly bytes influence the DOM
+- Cross-site scripting or injection through rendered recipe, schedule, bookmark,
+  or process-lab output
+- Spreadsheet formula injection in CSV or other exported data
+- A bypass of checksum verification or tamper detection in exported audit briefs
+- Unsafe handling of untrusted recipe, schedule, bookmark, or process-lab JSON
 
 Out of scope are:
 
-- Denial of service from an intentionally malformed ROM that only affects the
+- Denial of service from intentionally malformed input that only affects the
   local browser tab
-- Issues in third-party dependencies (this project has none)
-- Report of missing hardening features rather than an exploitable defect
+- Issues in third-party dependencies, because this project has none
+- Reports of missing hardening features rather than an exploitable defect
 
 ## Supported versions
 
