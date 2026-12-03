@@ -438,13 +438,12 @@ test('canonicalize rejects unsupported value types', () => {
 });
 
 test('hostile export depth and prototype guards fail closed without crashing', () => {
-  let nested = '0';
-  for (let i = 0; i < 5000; i++) nested = '{"a":' + nested + '}';
-  const hostile = JSON.parse(nested);
-  hostile.schema = L.SCHEMA;
-  hostile.version = L.VERSION;
-  hostile.sha256 = '0'.repeat(64);
-  const verdict = L.verifyExport(JSON.stringify(hostile));
+  // Built as text: JSON.stringify overflows the call stack on Node 20, 22 and
+  // 24 for an object this deep, before verifyExport is ever reached.
+  const hostile = '{"a":'.repeat(5000) + '0' + '}'.repeat(5000);
+  const payload = hostile.slice(0, -1) + ',"schema":' + JSON.stringify(L.SCHEMA) +
+    ',"version":' + JSON.stringify(L.VERSION) + ',"sha256":"' + '0'.repeat(64) + '"}';
+  const verdict = L.verifyExport(payload);
   assert.equal(verdict.ok, false);
   assert.match(verdict.detail, /too deeply nested|modified after stamping/);
 
