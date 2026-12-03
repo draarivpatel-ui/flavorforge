@@ -1,47 +1,42 @@
-# Security Policy
+# Security policy
 
 ## Reporting a vulnerability
 
-Please report suspected security vulnerabilities privately through GitHub's
-private vulnerability reporting, which is available under the repository's
-Security tab. Please do not open a public issue for a security problem.
+Use the private GitHub Security Advisory form at [Report a vulnerability](https://github.com/draarivpatel-ui/flavorforge/security/advisories/new). Do not open a public issue, pull request or discussion with exploit details.
 
-We aim to acknowledge every report within 5 business days and to provide an
-assessment with a target fix date within 10 business days.
+Never include a live secret, token, cookie, private key, victim hostname or proprietary payload in a report. Use synthetic values and redacted transcripts.
 
-## What to include
+## Supported versions
 
-- A description of the vulnerability and its impact
-- The affected file, function, or component
-- Steps to reproduce, including any recipe, schedule, bookmark, or export input
-- The version or commit you tested against
-- Any suggested remediation
+| Version | Status |
+| --- | --- |
+| 1.x | Supported |
+
+Security fixes are applied to the latest state of the default branch.
 
 ## Scope
 
 FlavorForge is a zero-dependency client-side culinary chemistry and reaction
-kinetics notebook. In scope are:
+kinetics notebook. This policy covers the culinary notebook models, the Process Lab comparator, recipe import validation, export encoding and the `#ff=` share bookmark codec.
 
-- Cross-site scripting or injection through rendered recipe, schedule, bookmark,
-  or process-lab output
-- Spreadsheet formula injection in CSV or other exported data
-- A bypass of checksum verification or tamper detection in exported audit briefs
-- Unsafe handling of untrusted recipe, schedule, bookmark, or process-lab JSON
+In scope:
 
-Out of scope are:
+- Cross-site scripting or DOM injection through rendered recipe, chart, lab or export output.
+- Formula injection or control-character smuggling through JSON, CSV or Markdown exports.
+- Prototype pollution, hostile keys or malformed input accepted by recipe JSON import, the `#ff=` bookmark codec or the export tamper verification path.
+- A checksum or digest flaw that lets a mutated export verify as untampered.
 
-- Denial of service from intentionally malformed input that only affects the
-  local browser tab
-- Issues in third-party dependencies, because this project has none
-- Reports of missing hardening features rather than an exploitable defect
+Out of scope:
 
-## Supported versions
+- Accuracy of the teaching approximations themselves. The models are illustrative and do not predict a particular food, dough culture or espresso machine.
+- Denial of service through intentionally extreme input that only affects the local browser tab.
+- Reports of missing hardening features rather than an exploitable defect.
 
-Only the latest release on `main` receives security fixes. This project is
-maintained part time, so please allow the timelines above.
+## Coordinated disclosure
 
-## Safe harbour
+- Acknowledgment: within 3 business days.
+- Initial assessment: within 14 calendar days.
+- Fix or mitigation plan: within 90 calendar days for confirmed reports.
+- Coordinated public disclosure: up to 90 days by default, adjusted by mutual agreement when exploitation or user risk requires a different date.
 
-We support good-faith security research. If you follow this policy, we will
-not pursue legal action against you and we will credit your report if you
-would like.
+We support good-faith security research. If you follow this policy, we will not pursue legal action against you and we will credit your report if you would like.
