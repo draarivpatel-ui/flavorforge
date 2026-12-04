@@ -67,6 +67,34 @@
 
 <main id="main-content" tabindex="-1">
 
+  <section class="judge-demo no-print" aria-labelledby="judge-demo-title">
+    <div class="judge-demo-intro">
+      <h2 id="judge-demo-title">Aroma pairing proof in one click</h2>
+      <p class="judge-problem">Substitution advice often hides the aroma evidence and blurs the line between flavor modeling and food-safety judgment.</p>
+    </div>
+    <div class="judge-demo-action">
+      <button id="judge-demo-run" class="btn" type="button">Run 30s Judge Demo</button>
+      <p id="judge-demo-status" role="status" aria-live="polite">Loads a coriander seed crust with orange zest, tests lemon zest as the substitute, and checks the food-use boundary before rendering a verdict.</p>
+    </div>
+    <div id="judge-demo-card" class="judge-demo-card" aria-live="polite" hidden>
+      <div class="judge-proof-grid">
+        <div class="judge-proof-cell">
+          <span class="judge-proof-label">Pair overlap</span>
+          <strong id="judge-pair-score">pending</strong>
+        </div>
+        <div class="judge-proof-cell">
+          <span class="judge-proof-label">Substitution overlap</span>
+          <strong id="judge-sub-score">pending</strong>
+        </div>
+      </div>
+      <h3 class="judge-compound-title">Weighted shared compounds</h3>
+      <ul id="judge-compound-list" class="judge-compound-list"></ul>
+      <p id="judge-verdict" class="judge-verdict"></p>
+      <p id="judge-boundary" class="judge-boundary"></p>
+      <p class="checksum-line">SHA-256 <code id="judge-digest">pending</code></p>
+    </div>
+  </section>
+
   <!-- ================= REACTION LAB ================= -->
   <section id="tab-lab" class="tab-panel active" role="tabpanel" aria-labelledby="tabbtn-lab">
     <div class="section-head">
@@ -566,5 +594,6 @@
 <script src="kinetics.js"></script>
 <script src="process-lab.js"></script>
 <script src="app.js"></script>
+<script src="pairing-demo.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ FlavorForge is an offline culinary chemistry notebook that turns recipe inputs i
 
 | Time | Judge action | What to point out |
 | --- | --- | --- |
-| 0:00-0:08 | On `1. Maillard Kinetics`, move `Pan or deck surface temperature` toward 220 C, then adjust `Added water`. | Relative browning rate, Q10, hydration onset, half-life, and the reaction-velocity chart update immediately. |
+| 0:00-0:08 | Press `Run 30s Judge Demo` above the fold. | The coriander, orange, lemon scenario computes weighted compound overlap, checks the food-use boundary, and renders a live verdict card with a SHA-256 proof before any scrolling. |
 | 0:08-0:18 | Choose `Warm then hot` in `Schedule preset`, press `Load preset`, then press `Analyze schedule`. | The editable stage JSON, exact conversion summary, and stage table demonstrate piecewise Arrhenius dose integration. |
 | 0:18-0:28 | Open `2. Starch & Fermentation`, choose `Japonica / rice starch`, and move `Added water` or `Proofing cabinet temperature`. | Tm(H), 90 percent gelatinization, doubling time, relative metabolic rate, starch curves, and dough expansion respond together. |
 | 0:28-0:36 | Open `3. Espresso Extraction`, change `Target solubles yield`, then press `Apply solved grind to burr slider`. | The bisection solver reports a reachable burr setting or honestly disables Apply when the target is outside the model range. |
@@ -36,6 +36,7 @@ FlavorForge combines six linked notebook surfaces and a Process Lab:
 - A printable bench formula sheet that scales baker percentages and counts starter flour and water.
 - Portable recipe JSON with validation, stable key order, formula-safe CSV, and a deterministic SHA-256 checksum.
 - A Process Lab comparing five staged thermal profiles, starch sensitivity, espresso response, audited exports, bookmark restore, tamper detection, and in-page self-tests.
+- A one-click aroma-pairing judge demo that scores a coriander seed and orange zest pairing, tests lemon zest as a substitute, displays the shared weighted compounds, and states the food-use boundary.
 
 The models are teaching approximations. They do not assess allergens, dietary restrictions, or food safety, and they do not predict a particular oven, dough culture, ingredient, or espresso machine.
 
