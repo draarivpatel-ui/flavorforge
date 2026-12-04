@@ -2,6 +2,9 @@
 
 An offline culinary notebook with recipe scaling, illustrative reaction models, SVG plots, and portable recipe JSON. Open [index.html](index.html) directly in a browser. No build step, dependency install, or server is required.
 
+**Live demo:** https://draarivpatel-ui.github.io/flavorforge/
+**Devpost submission draft:** [DEVPOST_SUBMISSION.md](DEVPOST_SUBMISSION.md)
+
 ## Notebook features
 
 - Maillard rate, relative rate, Q10, and first-order half-life readouts.
